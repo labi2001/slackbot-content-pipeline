@@ -5,11 +5,10 @@
 # Use an official Python runtime
 FROM python:3.11-slim
 
-# Set environment variables to optimize Python behavior
+# Set environment variables
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
-    PIP_NO_CACHE_DIR=1 \
-    PORT=3000
+    PIP_NO_CACHE_DIR=1
 
 # Set working directory
 WORKDIR /app
@@ -29,11 +28,8 @@ RUN apt-get update && apt-get install -y \
 COPY . /app
 
 # Install dependencies
-RUN pip install --upgrade pip
-RUN pip install -r requirements.txt
+RUN pip install --no-cache-dir --upgrade pip
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Expose the port for Render
-EXPOSE 3000
-
-# Start your Slack bot
-CMD ["python", "bot.py"]
+# Log info on container startup
+CMD echo "Starting Slack Bot..." && python bot.py
